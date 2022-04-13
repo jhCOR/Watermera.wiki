@@ -32,8 +32,7 @@
 |-999|Backend에서 response를 생성할 때 기본적으로 설정되는 값입니다. 클라이언트가 절대 받으면 안되는 코드입니다.|
 |-1|Backend의 SQL에서 에러가 발생했습니다.|
 
-# 로그인
-`/login`
+# 로그인: `POST /login`
 ## Body
 |Property|Type|Details|
 |-|-|-|
@@ -41,5 +40,13 @@
 |hash|string|사용자의 비밀번호를 ArrayBuffer로 변환한 후, `PBKDF2`를 10만번 실행한 결과를 Base64로 변환하여 보냅니다.|
 
 ## Response
+|Property|Type|Details|
+|-|-|-|
+|uid|string|사용자의 UUIDv4입니다.|
+|token|string|사용자의 JWT입니다. 이후 request들의 헤더에 'Authorization: Bearer <JWT>' 를 넣으면 사용자 인증이 됩니다.|
 
-헤더에 'Authorization: Bearer <JWT>' 를 넣으면 사용자 인증이 됩니다.
+### Error codes
+|Result Code|Details|
+|-|-|
+|1|사용자의 이메일이 서버에 존재하지 않습니다.|
+|2|사용자의 이메일에 대응하는 비밀번호가 맞지 않습니다.|
