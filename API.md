@@ -1,10 +1,11 @@
-# Errors
+# Request
 만약 request가 정상적으로 작동한다면 `body.res`는 언제나 0입니다. 에러는 `body.res`가 0이 아닐 때를 가리키며, 범위에 따라 3가지로 분류됩니다.
-- 10000 이상인 경우: 기본적인 request 확인에서 실패한 경우에 받는 response입니다.
-- 음수인 경우: 기본적인 request 확인을 통과했지만, 모든 endpoint에서 발생할 수 있는 error response입니다.
+- 10000 이상인 경우: Invalid Request Response이며, 기본적인 request 확인에서 실패한 경우에 받는 response입니다.
+- 음수인 경우: General Error Response이며, 기본적인 request 확인을 통과했지만, 모든 endpoint에서 발생할 수 있는 error response입니다.
 - 1~9999: 해당 endpoint에서만 발생할 수 있는 에러입니다. 발생 원인은 해당 endpoint의 documentation을 확인할 수 있습니다.
+`body.res`가 0일 경우, `body.data`에 response의 데이터가 포함되어 있습니다. `body.res`가 0이 아닌 경우, `body.data`는 언제나 `null`입니다.
 
-## Request Error Response
+## Invalid Request Response
 해당 error인 경우 `res` property가 10000 이상입니다.
 |Property|Type|Details|
 |-|-|-|
