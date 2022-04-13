@@ -1,10 +1,14 @@
-# General Response
-여기에 있는 response들은 모든 endpoint로부터 나올 수 있습니다.
+# Errors
+에러는 `body`에 있는 res property로 구분하며, 3가지로 분류됩니다.
+- 10000 이상인 경우: 기본적인 request 확인에서 실패한 경우에 받는 response입니다.
+- 음수인 경우: 기본적인 request 확인을 통과했지만, 모든 endpoint에서 발생할 수 있는 error response입니다.
+- 1~9999: 해당 endpoint에서만 발생할 수 있는 에러입니다. 발생 원인은 해당 endpoint의 documentation을 확인할 수 있습니다.
 
-## Error Response
+## Request Error Response
+해당 error인 경우 `res` property가 10000 이상입니다.
 |Property|Type|Details|
 |-|-|-|
-|res|number|실패 코드입니다. Error response인 경우 10000 이상입니다.|
+|res|number|실패 코드입니다.|
 |reason|string|사람이 읽을 수 있는 에러 원인입니다.|
 |additional|See below table|실패 원인에 대한 자세한 정보를 포합합니다|
 
@@ -13,7 +17,20 @@
 |-|-|-|-|
 |10000|Body에 있어야 할 필수 property가 없을 경우에 보내집니다.|string|Body에 없는 property 이름|
 |10001|클라이언트가 보낸 JWT가 유효하지 않습니다.|-|-| 
-|10002|`Authorization` 헤더가 존재하지 않아 토큰을 확인할 수 없습니다.|-|-| 
+|10002|`Authorization` 헤더가 존재하지 않아 토큰을 확인할 수 없습니다.|-|-|
+
+## General Error Response
+해당 error인 경우 `res` property가 음수입니다.
+|Property|Type|Details|
+|-|-|-|
+|res|number|실패 코드입니다. 이 response에서는 언제나 음수입니다.|
+|reason|string|사람이 읽을 수 있는 에러 원인입니다.|
+
+### Error codes
+|res code|Details|
+|-|-|
+|-999|Backend에서 response를 생성할 때 기본적으로 설정되는 값입니다. 클라이언트가 절대 받으면 안되는 코드입니다.|
+|-1|Backend의 SQL에서 에러가 발생했습니다.|
 
 # 로그인
 `/login`
