@@ -46,6 +46,17 @@
 |uid|string|사용자의 UUIDv4입니다.|
 |token|string|사용자의 JWT입니다. 이후 request들의 헤더에 'Authorization: Bearer <JWT>' 를 넣으면 사용자 인증이 됩니다.|
 
+### Example
+```
+{
+	res: 0,
+	data: {
+		uid: 6beb7a74-004f-464d-9206-8a98d688b3b2,
+		token: eyJhbGciOiJIUzI1N...1Ia0jRQytfIhvi2w
+	}
+}
+```
+
 ### Error codes
 |Result Code|Details|
 |-|-|
