@@ -13,6 +13,15 @@
 |reason|string|사람이 읽을 수 있는 에러 원인입니다.|
 |additional|See below table|실패 원인에 대한 자세한 정보를 포합합니다|
 
+### Example
+```
+{
+	res: 10001,
+	reason: Body is missing critical property.
+	additional: email
+}
+```
+
 ### Error codes
 |res code|Details|`additional` Type|Data in `additional`|
 |-|-|-|-|
