@@ -40,6 +40,14 @@
 |email|string|사용자의 이메일입니다. 'someone@example.com' 형식을 따릅니다.|
 |hash|string|사용자의 비밀번호를 ArrayBuffer로 변환한 후, `PBKDF2`를 10만번 실행한 결과를 Base64로 변환하여 보냅니다.|
 
+### Example
+```
+{
+	email: someone@example.com,
+	hash: fp6T0qFD...Q==
+}
+```
+
 ## Response
 |Property|Type|Details|
 |-|-|-|
