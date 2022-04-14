@@ -16,7 +16,7 @@
 ### Example
 ```
 {
-	res: 10001,
+	res: 10000,
 	reason: Body is missing critical property.
 	additional: email
 }
