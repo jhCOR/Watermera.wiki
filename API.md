@@ -80,7 +80,7 @@
 |1|사용자의 이메일이 서버에 존재하지 않습니다.|
 |2|사용자의 이메일에 대응하는 비밀번호가 맞지 않습니다.|
 
-# 로그인: `POST /register`
+# 가입: `POST /register`
 ## Body
 |Property|Type|Details|
 |-|-|-|
