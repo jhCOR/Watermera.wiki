@@ -79,3 +79,49 @@
 |-|-|
 |1|사용자의 이메일이 서버에 존재하지 않습니다.|
 |2|사용자의 이메일에 대응하는 비밀번호가 맞지 않습니다.|
+
+# 로그인: `POST /register`
+## Body
+|Property|Type|Details|
+|-|-|-|
+|email|string|사용자의 이메일입니다. 'someone@example.com' 형식을 따릅니다.|
+|hash|string|사용자의 비밀번호를 ArrayBuffer로 변환한 후, `PBKDF2`를 10만번 실행한 결과를 Base64로 변환하여 보냅니다.|
+|name|string|사용자의 실명입니다.|
+|dob|Date|사용자의 생년월일입니다.|
+|phone|string|사용자의 전화번호입니다.|
+|address|string|사용자의 집주소입니다.|
+
+### Example
+```
+{
+	email: someone@example.com,
+	hash: fp6T0qFD...Q==,
+	name: 홍길동,
+	dob: 2000-01-01,
+	phone: 01011223344,
+	address: 서울특별시 강남구 테헤란로 152
+}
+```
+
+## Response
+|Property|Type|Details|
+|-|-|-|
+|uid|string|사용자의 UUIDv4입니다.|
+|token|string|사용자의 JWT입니다. 이후 request들의 헤더에 `Authorization: Bearer <token>` 를 넣으면 사용자 인증이 됩니다.|
+
+### Example
+```
+{
+	res: 0,
+	data: {
+		uid: 6beb7a74-004f-464d-9206-8a98d688b3b2,
+		token: eyJhbGciOiJIUzI1N...1Ia0jRQytfIhvi2w
+	}
+}
+```
+
+### Error codes
+|Result Code|Details|
+|-|-|
+|1|사용자의 이메일이 유효하지 않습니다.|
+|2|사용자의 이메일로 가입된 계정이 이미 존재합니다.|
