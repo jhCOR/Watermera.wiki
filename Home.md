@@ -1,1 +1,1 @@
-Welcome to the Watermera wiki!
+WaterMera technical information document
