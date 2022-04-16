@@ -126,7 +126,41 @@
 |1|사용자의 이메일이 유효하지 않습니다.|
 |2|사용자의 이메일로 가입된 계정이 이미 존재합니다.|
 
-# 수질 테스트 요청: `POST /request` (로그인 필수)
+# 수질 테스트 요청 생성: `POST /request` (로그인 필수)
+## Body
+|Property|Type|Details|
+|-|-|-|
+|location|string|수질검사를 진행할 위치입니다.|
+|note|string|이 검사 시행 요청과 같이 보내질 세부 내용입니다.|
+
+### Example
+```
+{
+	location: 서울특별시 강남구 테헤란로 152,
+	note: 수질검사를 요청합니다.
+}
+```
+
+## Response
+|Property|Type|Details|
+|-|-|-|
+|reqid|string|생성된 수질검사 요청 글의 UUIDv4입니다.|
+
+### Example
+```
+{
+	res: 0,
+	data: {
+		reqid: 6beb7a74-004f-464d-9206-8a98d688b3b2
+	}
+}
+```
+
+# 수질 테스트 요청 수정: `PUT /request/:reqid` (로그인 필수)
+## URL Parameters
+|Parameter|Details|
+|-|-|-|
+|reqid|string|수정할 수질 검사 요청 글의 UUIDv4입니다.|
 ## Body
 |Property|Type|Details|
 |-|-|-|
